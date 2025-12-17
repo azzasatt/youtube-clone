@@ -1,0 +1,707 @@
+/* Reset и базовые стили */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Roboto', 'Segoe UI', Arial, sans-serif;
+    background-color: #0f0f0f;
+    color: #f1f1f1;
+    line-height: 1.5;
+}
+
+.app {
+    min-height: 100vh;
+    background-color: #0f0f0f;
+}
+
+/* ===== HEADER ===== */
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 56px;
+    background-color: #0f0f0f;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 16px;
+    z-index: 1000;
+    border-bottom: 1px solid #303030;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    min-width: 240px;
+}
+
+.menu-btn {
+    background: none;
+    border: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    margin-right: 16px;
+    transition: background-color 0.2s;
+}
+
+.menu-btn:hover {
+    background-color: #272727;
+}
+
+.menu-icon {
+    color: #fff;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+}
+
+.logo-icon {
+    color: #ff0000;
+    font-size: 28px;
+    margin-right: 4px;
+    font-weight: bold;
+}
+
+.logo-text {
+    color: #fff;
+    font-size: 20px;
+    font-weight: 500;
+    letter-spacing: -0.5px;
+}
+
+/* Центральная часть хедера */
+.header-center {
+    flex: 1;
+    max-width: 640px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.search-container {
+    display: flex;
+    flex: 1;
+    max-width: 540px;
+}
+
+.search-input {
+    flex: 1;
+    height: 40px;
+    padding: 0 16px;
+    background-color: #121212;
+    border: 1px solid #303030;
+    border-right: none;
+    border-radius: 20px 0 0 20px;
+    color: #fff;
+    font-size: 16px;
+    outline: none;
+}
+
+.search-input:focus {
+    border-color: #1c62b9;
+    box-shadow: inset 0 1px 2px rgba(0,0,0,0.3);
+}
+
+.search-btn {
+    width: 64px;
+    height: 40px;
+    background-color: #222222;
+    border: 1px solid #303030;
+    border-left: none;
+    border-radius: 0 20px 20px 0;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s;
+}
+
+.search-btn:hover {
+    background-color: #303030;
+}
+
+.search-icon {
+    color: #fff;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.voice-search-btn {
+    width: 40px;
+    height: 40px;
+    background-color: #181818;
+    border: none;
+    border-radius: 50%;
+    margin-left: 12px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s;
+}
+
+.voice-search-btn:hover {
+    background-color: #272727;
+}
+
+.voice-icon {
+    color: #fff;
+    font-size: 18px;
+}
+
+/* Правая часть хедера */
+.header-right {
+    display: flex;
+    align-items: center;
+    min-width: 225px;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+.header-icon-btn {
+    width: 40px;
+    height: 40px;
+    background: none;
+    border: none;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.header-icon-btn:hover {
+    background-color: #272727;
+}
+
+.icon-create {
+    color: #fff;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.icon-notifications {
+    color: #fff;
+    font-size: 20px;
+    position: relative;
+    font-weight: bold;
+}
+
+/* Красный кружок для уведомлений */
+.icon-notifications::after {
+    content: '';
+    position: absolute;
+    top: -2px;
+    right: -2px;
+    width: 8px;
+    height: 8px;
+    background-color: #ff0000;
+    border-radius: 50%;
+    border: 2px solid #0f0f0f;
+}
+
+.user-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+    margin-left: 8px;
+}
+
+.user-avatar {
+    width: 32px;
+    height: 32px;
+    background: linear-gradient(135deg, #ff0000, #ff6b6b);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-weight: 500;
+    font-size: 14px;
+}
+
+/* ===== MAIN CONTAINER ===== */
+.main-container {
+    display: flex;
+    margin-top: 56px;
+    min-height: calc(100vh - 56px);
+}
+
+/* ===== SIDEBAR (ТОЛЬКО ТЕКСТ) ===== */
+.sidebar {
+    width: 240px;
+    background-color: #0f0f0f;
+    padding: 12px 0;
+    overflow-y: auto;
+    height: calc(100vh - 56px);
+    position: fixed;
+    left: 0;
+    border-right: 1px solid #303030;
+}
+
+.sidebar-nav {
+    padding-bottom: 12px;
+    border-bottom: 1px solid #303030;
+}
+
+.sidebar-item {
+    width: 100%;
+    height: 40px;
+    background: none;
+    border: none;
+    display: flex;
+    align-items: center;
+    padding: 0 24px;
+    cursor: pointer;
+    color: #fff;
+    font-size: 14px;
+    text-align: left;
+    transition: background-color 0.2s;
+    position: relative;
+}
+
+.sidebar-item:hover {
+    background-color: #272727;
+}
+
+.sidebar-item.active {
+    background-color: #272727;
+    font-weight: 500;
+}
+
+.sidebar-text {
+    flex: 1;
+}
+
+.subscribed-dot {
+    width: 6px;
+    height: 6px;
+    background-color: #3ea6ff;
+    border-radius: 50%;
+    margin-left: 8px;
+}
+
+.sidebar-separator {
+    height: 1px;
+    background-color: #303030;
+    margin: 12px 24px;
+}
+
+.sidebar-footer {
+    padding: 16px 24px 0;
+}
+
+.sidebar-title {
+    color: #aaa;
+    font-size: 16px;
+    font-weight: 500;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+}
+
+.sidebar-channel {
+    width: 100%;
+    height: 36px;
+    background: none;
+    border: none;
+    display: flex;
+    align-items: center;
+    padding: 0 8px;
+    cursor: pointer;
+    color: #fff;
+    font-size: 14px;
+    text-align: left;
+    border-radius: 8px;
+    transition: background-color 0.2s;
+    margin-bottom: 4px;
+}
+
+.sidebar-channel:hover {
+    background-color: #272727;
+}
+
+.channel-avatar {
+    width: 24px;
+    height: 24px;
+    background-color: #606060;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 500;
+    margin-right: 12px;
+}
+
+.channel-name {
+    flex: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* ===== CONTENT ===== */
+.content {
+    flex: 1;
+    margin-left: 240px;
+    padding: 24px;
+}
+
+/* Категории */
+.categories {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #303030;
+    overflow-x: auto;
+    white-space: nowrap;
+}
+
+.category-btn {
+    padding: 8px 12px;
+    background-color: #272727;
+    border: none;
+    border-radius: 8px;
+    color: #fff;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    white-space: nowrap;
+}
+
+.category-btn:hover {
+    background-color: #3f3f3f;
+}
+
+.category-btn.active {
+    background-color: #fff;
+    color: #0f0f0f;
+    font-weight: 500;
+}
+
+/* Сетка видео */
+.video-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 40px 16px;
+}
+
+/* Карточка видео */
+.video-item {
+    cursor: pointer;
+}
+
+.video-thumbnail {
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    background-color: #272727;
+    margin-bottom: 12px;
+    aspect-ratio: 16/9;
+}
+
+.thumbnail-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.3s;
+}
+
+.video-item:hover .thumbnail-image {
+    transform: scale(1.03);
+}
+
+.video-duration {
+    position: absolute;
+    bottom: 8px;
+    right: 8px;
+    background-color: rgba(0, 0, 0, 0.8);
+    color: #fff;
+    padding: 3px 6px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.video-hover {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.video-item:hover .video-hover {
+    opacity: 1;
+}
+
+.play-btn {
+    width: 60px;
+    height: 60px;
+    background-color: rgba(255, 255, 255, 0.9);
+    border: none;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 24px;
+    color: #000;
+    font-weight: bold;
+    transition: transform 0.2s;
+}
+
+.play-btn:hover {
+    transform: scale(1.1);
+}
+
+/* Информация о видео */
+.video-info {
+    display: flex;
+    gap: 12px;
+    padding-right: 24px;
+    position: relative;
+}
+
+.video-avatar {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+}
+
+.video-avatar img {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%; 
+    object-fit: cover;
+    background: linear-gradient(45deg, #606060, #808080);
+}
+
+.video-details {
+    flex: 1;
+    min-width: 0;
+}
+
+.video-title {
+    color: #fff;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.4;
+    margin-bottom: 8px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.channel-info {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 4px;
+}
+
+.channel-name {
+    color: #aaa;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.verified-badge {
+    color: #aaa;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.video-stats {
+    color: #aaa;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.dot {
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.video-menu-btn {
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 24px;
+    height: 24px;
+    background: none;
+    border: none;
+    color: #aaa;
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity 0.2s;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+
+.video-item:hover .video-menu-btn {
+    opacity: 1;
+}
+
+.video-menu-btn:hover {
+    color: #fff;
+}
+
+/* Загрузка */
+.loading-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 400px;
+    gap: 16px;
+}
+
+.loading-spinner {
+    width: 50px;
+    height: 50px;
+    border: 3px solid #303030;
+    border-top-color: #ff0000;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.loading-container p {
+    color: #aaa;
+    font-size: 16px;
+}
+
+
+.thumbnail-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.3s;
+    /* Fallback если изображение не загрузится */
+    background: linear-gradient(45deg, #272727, #3a3a3a);
+}
+
+/* Добавьте placeholder для аватарки */
+.video-avatar img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    /* Fallback если изображение не загрузится */
+    background: linear-gradient(45deg, #606060, #808080);
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #0f0f0f;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #606060;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #909090;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1312px) {
+    .video-grid {
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .sidebar {
+        display: none;
+    }
+    
+    .content {
+        margin-left: 0;
+        padding: 16px;
+    }
+    
+    .header-left {
+        min-width: auto;
+    }
+    
+    .logo-text {
+        display: none;
+    }
+    
+    .header-center {
+        max-width: none;
+        margin: 0 12px;
+    }
+    
+    .search-container {
+        max-width: none;
+    }
+    
+    .header-right {
+        min-width: auto;
+    }
+    
+    .categories {
+        padding-bottom: 12px;
+    }
+}
